@@ -8,7 +8,7 @@
 - **Project Title:** Multimodal Fine-Tuning for English Handwritten Text, Mathematical Equations, and Table Extraction
 - **Course:** Deep Learning
 - **Platform:** PyTorch, Hugging Face (`transformers`, `peft`, `bitsandbytes`), Kaggle GPU (`GPU T4 x2`)
-- **Team Members (10 Students):**
+- **Team Members (11 Students):**
   1. محمد جمال عثمان أبو المعاطي فوده بهريز (سكشن 5)
   2. محمد إيهاب جوده عوض (سكشن 5)
   3. محمد وليد شعبان إبراهيم (سكشن 5)
@@ -19,6 +19,7 @@
   8. أحمد أبوزيد (سكشن 1)
   9. خالد محمود عبدالفتاح محمد الشورى (سكشن 3)
   10. محمد عبد الحميد السيد عبد الحميد على (سكشن 5)
+  11. حذيفة عبدالجواد إسماعيل محمد بدر (سكشن 2)
 
 ---
 
@@ -135,4 +136,5 @@ Future work includes filtering tokenized `PubTabNet` HTML sequences cleanly to f
 | 7 | اسلام رضا عبد الجواد عامر | 2 | Evaluation Metrics & Error Analysis | Implemented Levenshtein CER/WER, normalized LaTeX match, Table Cell F1 (`src/metrics.py`), and zero-shot vs. fine-tuned benchmarking (`src/evaluate.py`) |
 | 8 | أحمد أبوزيد | 1 | Inference Pipeline & Gradio Demo UI | Built unified exam inference (`src/inference.py`), Markdown-to-JSON table extraction, and interactive live Gradio web app (`app.py`, `Kaggle_Live_Exam_Demo.ipynb`) |
 | 9 | خالد محمود عبدالفتاح محمد الشورى | 3 | Technical Report & Documentation | Compiled system architecture documentation, experimental tables, qualitative error analysis, and technical report formatting (`docs/TECHNICAL_REPORT_TEMPLATE.md`) |
-| 10 | محمد عبد الحميد السيد عبد الحميد على | 5 | Presentation, Unit Testing & Exam QA | Prepared the 12-slide presentation & viva Q&A (`docs/PRESENTATION_OUTLINE.md`), unit tests (`tests/test_pipeline.py`), and handwritten essay/math/table test cases |
+| 10 | محمد عبد الحميد السيد عبد الحميد على | 5 | Presentation & Exam QA | Built the 12-slide presentation (`docs/Project_Presentation_English_HTR.pptx`), bilingual viva Q&A (`docs/Viva_Questions_and_Answers.pdf`), and handwritten essay/math/table test cases |
+| 11 | حذيفة عبدالجواد إسماعيل محمد بدر | 2 | Config, Unit Testing & Kaggle Notebook Integration | Managed centralized YAML hyperparameters (`configs/project_config.yaml`), implemented automated unit tests (`tests/test_pipeline.py`), and assembled the Kaggle training notebook (`notebooks/Kaggle_English_HTR_Competition.ipynb`) |
