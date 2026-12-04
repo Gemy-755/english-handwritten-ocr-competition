@@ -1,0 +1,25 @@
+# Core PyTorch & Hugging Face Stack (Kaggle GPU T4/P100 Compatible)
+torch>=2.3.0
+torchvision>=0.18.0
+transformers>=4.49.0
+peft>=0.13.0
+accelerate>=1.0.0
+bitsandbytes>=0.44.0
+datasets>=3.0.0
+qwen-vl-utils>=0.0.8
+
+# Image Preprocessing & Augmentation
+opencv-python-headless>=4.9.0
+Pillow>=10.0.0
+numpy>=1.26.0
+albumentations>=1.4.0
+
+# Evaluation Metrics & Visualization
+jiwer>=3.0.0
+matplotlib>=3.8.0
+pandas>=2.1.0
+PyYAML>=6.0.1
+
+# Live Practical Exam Demo
+gradio>=4.44.0
+tqdm>=4.66.0

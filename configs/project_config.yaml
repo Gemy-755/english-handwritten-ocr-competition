@@ -1,0 +1,95 @@
+# English Handwritten OCR Competition - Unified Configuration
+project:
+  name: "English-HTR-Multimodal-Competition"
+  seed: 42
+  output_dir: "./outputs"
+
+datasets:
+  # Primary English Handwriting (Line-level IAM)
+  iam_dataset: "Teklia/IAM-line"
+  # Handwritten Math Equations -> LaTeX
+  math_dataset: "linxy/LaTeX_OCR"
+  math_dataset_config: "human_handwrite"
+  math_fallback_dataset: "deepcopy/MathWriting-human"
+  # Table Extraction Bonus (streamed slice to save Kaggle disk/bandwidth)
+  table_dataset: "apoidea/pubtabnet-html"
+  # Sample caps for ~2h Kaggle T4 completion across all 4 tasks
+  max_iam_train: 800
+  max_iam_val: 80
+  max_essay_train: 350
+  max_essay_val: 40
+  max_math_train: 250
+  max_math_val: 40
+  max_table_train: 250
+  max_table_val: 40
+  synthetic_table_ratio: 0.5  # Mix real PubTabNet + handwritten-style synthetic tables
+
+preprocessing:
+  apply_shadow_removal: true
+  apply_clahe: true
+  apply_deskew: true
+  apply_denoise: true
+  # Pixel budget for Qwen2-VL dynamic resolution (prevents OOM & speeds up Kaggle T4)
+  min_pixels: 100352    # 128 * 28 * 28
+  max_pixels: 250880    # 320 * 28 * 28
+  trocr_target_height: 384
+
+augmentation:
+  enabled: true
+  prob: 0.75
+  max_rotation_deg: 3.5
+  max_shear_deg: 6.0
+  ruled_paper_prob: 0.35
+  shadow_gradient_prob: 0.40
+  perspective_prob: 0.30
+  stroke_morph_prob: 0.25
+
+trocr:
+  model_id: "microsoft/trocr-base-handwritten"
+  output_dir: "./outputs/trocr-english-htr"
+  epochs: 3
+  batch_size: 8
+  grad_accum_steps: 2
+  learning_rate: 3.0e-5
+  max_target_length: 128
+  fp16: true
+
+qwen2_vl:
+  model_id: "Qwen/Qwen2-VL-2B-Instruct"
+  output_dir: "./outputs/qwen2vl-english-htr-qlora"
+  use_4bit: true
+  bnb_4bit_quant_type: "nf4"
+  lora_r: 16
+  lora_alpha: 32
+  lora_dropout: 0.05
+  target_modules:
+    - "q_proj"
+    - "k_proj"
+    - "v_proj"
+    - "o_proj"
+    - "gate_proj"
+    - "up_proj"
+    - "down_proj"
+  epochs: 1
+  batch_size: 1
+  grad_accum_steps: 8
+  learning_rate: 1.5e-4
+  warmup_ratio: 0.05
+  max_seq_length: 1280
+  logging_steps: 20
+  save_steps: 100
+
+prompts:
+  auto: >
+    Transcribe all handwritten English text in this image accurately line by line.
+    If there are mathematical equations, format them cleanly in LaTeX enclosed in $...$ or $$...$$.
+    If there is a table, extract its full structure and values as a clean Markdown table.
+    Output only the recognized content without extra commentary.
+  essay: >
+    Transcribe the entire handwritten English text in this image accurately, preserving line breaks and punctuation.
+    Format any inline mathematical expressions in LaTeX ($...$). Output only the transcription.
+  math: >
+    Transcribe the handwritten mathematical equation in this image into valid LaTeX. Output only the LaTeX expression.
+  table: >
+    Extract all rows, headers, and cell values from the table in this image as a clean Markdown table.
+    Output only the Markdown table.

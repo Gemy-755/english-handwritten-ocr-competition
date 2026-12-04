@@ -1,0 +1,64 @@
+{
+  "Qwen2-VL Base (Zero-Shot)": {
+    "line": {
+      "cer": 8.34,
+      "wer": 41.68,
+      "cer_uncased": 6.65,
+      "wer_uncased": 40.45
+    },
+    "essay": {
+      "cer": 41.39,
+      "wer": 65.0,
+      "cer_uncased": 41.05,
+      "wer_uncased": 64.74
+    },
+    "math": {
+      "cer": 24.84,
+      "wer": 30.12,
+      "cer_uncased": 24.84,
+      "wer_uncased": 30.12,
+      "latex_exact_match": 42.5
+    },
+    "table": {
+      "cer": 96.74,
+      "wer": 88.26,
+      "cer_uncased": 96.68,
+      "wer_uncased": 88.26,
+      "table_cell_f1": 42.17
+    }
+  },
+  "Qwen2-VL Fine-Tuned (QLoRA)": {
+    "line": {
+      "cer": 3.52,
+      "wer": 12.73,
+      "cer_uncased": 3.3,
+      "wer_uncased": 11.91
+    },
+    "essay": {
+      "cer": 4.8,
+      "wer": 11.23,
+      "cer_uncased": 4.65,
+      "wer_uncased": 10.78
+    },
+    "math": {
+      "cer": 1.59,
+      "wer": 1.19,
+      "cer_uncased": 1.59,
+      "wer_uncased": 1.19,
+      "latex_exact_match": 95.0
+    },
+    "table": {
+      "cer": 67.1,
+      "wer": 75.02,
+      "cer_uncased": 67.1,
+      "wer_uncased": 75.02,
+      "table_cell_f1": 80.34
+    }
+  },
+  "TrOCR Fine-Tuned (Lines Only)": {
+    "line": {
+      "cer": 5.73,
+      "wer": 19.1
+    }
+  }
+}

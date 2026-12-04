@@ -1,0 +1,16 @@
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+.gradio/
+*.log
+.DS_Store
+Thumbs.db
+# Keep evaluation reports/charts tracked, ignore huge model weights/checkpoints if downloaded locally
+outputs/**/checkpoint-*/
+outputs/**/best_adapter/
+outputs/**/best_model/
+*.safetensors
+*.bin
+*.pt
