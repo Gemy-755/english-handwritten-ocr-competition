@@ -27,6 +27,14 @@ class TestMetricsAndTables(unittest.TestCase):
         self.assertAlmostEqual(compute_cer(["bat"], ["cat"]), 1.0 / 3.0)
         self.assertAlmostEqual(compute_wer(["bat"], ["cat"]), 1.0)
 
+    def test_cer_and_wer_strip_punctuation(self) -> None:
+        self.assertEqual(
+            compute_cer(["Hello, world!"], ["Hello world"], strip_punctuation=True), 0.0
+        )
+        self.assertEqual(
+            compute_wer(["Hello, world!"], ["Hello world"], strip_punctuation=True), 0.0
+        )
+
     def test_latex_normalized_match(self) -> None:
         preds = ["$ \\frac{a}{b} = c $"]
         refs = [r"\frac{a}{b}=c"]

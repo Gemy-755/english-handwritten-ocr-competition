@@ -36,7 +36,13 @@ def get_predictor() -> Qwen2VLHTRPredictor:
     return _PREDICTOR
 
 
-def run_ocr(image, mode: str, apply_preprocess: bool, reference_text: str):
+def run_ocr(
+    image,
+    mode: str,
+    apply_preprocess: bool,
+    ignore_punctuation: bool,
+    reference_text: str,
+):
     if image is None:
         return None, "Please upload an image.", "", "N/A"
     predictor = get_predictor()
@@ -44,9 +50,14 @@ def run_ocr(image, mode: str, apply_preprocess: bool, reference_text: str):
 
     metrics_str = "Provide a Reference Answer above to compute live CER / WER."
     if reference_text and reference_text.strip():
-        cer = compute_cer([res["text"]], [reference_text]) * 100.0
-        wer = compute_wer([res["text"]], [reference_text]) * 100.0
-        metrics_str = f"CER: {cer:.2f}%  |  WER: {wer:.2f}%"
+        cer = compute_cer(
+            [res["text"]], [reference_text], strip_punctuation=ignore_punctuation
+        ) * 100.0
+        wer = compute_wer(
+            [res["text"]], [reference_text], strip_punctuation=ignore_punctuation
+        ) * 100.0
+        tag = " (No Punctuation)" if ignore_punctuation else ""
+        metrics_str = f"CER{tag}: {cer:.2f}%  |  WER{tag}: {wer:.2f}%"
 
     return res["preprocessed_image"], res["text"], res["table_json"], metrics_str
 
@@ -66,6 +77,7 @@ def build_ui() -> gr.Blocks:
                     label="Recognition Mode",
                 )
                 prep_in = gr.Checkbox(value=True, label="Apply Shadow Removal, CLAHE & Deskew")
+                punct_in = gr.Checkbox(value=False, label="Ignore Punctuation (for CER / WER)")
                 ref_in = gr.Textbox(
                     lines=4,
                     label="Optional Reference Answer (for live CER / WER scoring)",
@@ -81,7 +93,7 @@ def build_ui() -> gr.Blocks:
 
         run_btn.click(
             fn=run_ocr,
-            inputs=[img_in, mode_in, prep_in, ref_in],
+            inputs=[img_in, mode_in, prep_in, punct_in, ref_in],
             outputs=[img_out, text_out, json_out, score_out],
         )
     return demo

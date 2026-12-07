@@ -31,19 +31,31 @@ def _levenshtein(seq_a: Sequence[Any], seq_b: Sequence[Any]) -> int:
     return prev[-1]
 
 
-def normalize_text(text: str, lowercase: bool = False) -> str:
-    """Collapse redundant whitespace and optionally lowercase text."""
-    cleaned = " ".join((text or "").strip().split())
+def normalize_text(
+    text: str,
+    lowercase: bool = False,
+    strip_punctuation: bool = False,
+) -> str:
+    """Collapse redundant whitespace and optionally lowercase or strip punctuation."""
+    cleaned = text or ""
+    if strip_punctuation:
+        cleaned = re.sub(r"[.,;:!?\"'`~()\[\]{}\-—–]", "", cleaned)
+    cleaned = " ".join(cleaned.strip().split())
     return cleaned.lower() if lowercase else cleaned
 
 
-def compute_cer(predictions: Sequence[str], references: Sequence[str], lowercase: bool = False) -> float:
+def compute_cer(
+    predictions: Sequence[str],
+    references: Sequence[str],
+    lowercase: bool = False,
+    strip_punctuation: bool = False,
+) -> float:
     """Compute corpus-level Character Error Rate (total char edits / total reference chars)."""
     total_edits = 0
     total_chars = 0
     for pred, ref in zip(predictions, references):
-        p = list(normalize_text(pred, lowercase=lowercase))
-        r = list(normalize_text(ref, lowercase=lowercase))
+        p = list(normalize_text(pred, lowercase=lowercase, strip_punctuation=strip_punctuation))
+        r = list(normalize_text(ref, lowercase=lowercase, strip_punctuation=strip_punctuation))
         total_edits += _levenshtein(p, r)
         total_chars += len(r)
     if total_chars == 0:
@@ -51,13 +63,18 @@ def compute_cer(predictions: Sequence[str], references: Sequence[str], lowercase
     return total_edits / total_chars
 
 
-def compute_wer(predictions: Sequence[str], references: Sequence[str], lowercase: bool = False) -> float:
+def compute_wer(
+    predictions: Sequence[str],
+    references: Sequence[str],
+    lowercase: bool = False,
+    strip_punctuation: bool = False,
+) -> float:
     """Compute corpus-level Word Error Rate (total word edits / total reference words)."""
     total_edits = 0
     total_words = 0
     for pred, ref in zip(predictions, references):
-        p = normalize_text(pred, lowercase=lowercase).split()
-        r = normalize_text(ref, lowercase=lowercase).split()
+        p = normalize_text(pred, lowercase=lowercase, strip_punctuation=strip_punctuation).split()
+        r = normalize_text(ref, lowercase=lowercase, strip_punctuation=strip_punctuation).split()
         total_edits += _levenshtein(p, r)
         total_words += len(r)
     if total_words == 0:
@@ -147,10 +164,12 @@ def evaluate_ocr_predictions(
     predictions: Sequence[str],
     references: Sequence[str],
 ) -> Dict[str, float]:
-    """Return strict and case-insensitive CER and WER percentages."""
+    """Return strict, case-insensitive, and punctuation-free CER and WER scores."""
     return {
         "cer": compute_cer(predictions, references, lowercase=False),
         "wer": compute_wer(predictions, references, lowercase=False),
         "cer_uncased": compute_cer(predictions, references, lowercase=True),
         "wer_uncased": compute_wer(predictions, references, lowercase=True),
+        "cer_no_punct": compute_cer(predictions, references, lowercase=True, strip_punctuation=True),
+        "wer_no_punct": compute_wer(predictions, references, lowercase=True, strip_punctuation=True),
     }
